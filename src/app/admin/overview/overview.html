@@ -1,0 +1,86 @@
+<div class="container-fluid" *ngIf="!loading()">
+
+  <div class="overview-grid mb-5" *ngIf="summary()">
+    <div class="stat-card">
+      <div class="stat-icon sales-bg"></div>
+      <div class="info">
+        <span class="label">Total Revenue</span>
+        <h2 class="value">{{ summary().totalRevenue | number }} EGP</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orders-bg"></div>
+      <div class="info">
+        <span class="label">Total Orders</span>
+        <h2 class="value">{{ summary().orders }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon products-bg"></div>
+      <div class="info">
+        <span class="label">Active Products</span>
+        <h2 class="value">{{ summary().products }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon users-bg"></div>
+      <div class="info">
+        <span class="label">Total Users</span>
+        <h2 class="value">{{ summary().users }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="top-products-card shadow-sm border-0 rounded-4 bg-white p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="fw-bold m-0">Top Selling Products (Top 5)</h4>
+          <span class="badge bg-light text-dark p-2 border">Based on order quantity</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Product Name</th>
+                <th>Units Sold</th>
+                <th>Total Revenue</th>
+                <th>Performance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of topProducts()">
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="product-dot"></span>
+                    <span class="fw-semibold text-dark">{{ p.name }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="fw-bold">{{ p.totalQty }}</span> Units
+                </td>
+                <td>
+                  <span class="text-success fw-bold">{{ p.totalRevenue | number }} EGP</span>
+                </td>
+                <td>
+                  <div class="progress" style="height: 8px; width: 100px;">
+                    <div class="progress-bar bg-primary rounded"
+                         [style.width.%]="(p.totalQty / topProducts()[0].totalQty) * 100">
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="topProducts().length === 0">
+                <td colspan="4" class="text-center text-muted py-4">No sales data available yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

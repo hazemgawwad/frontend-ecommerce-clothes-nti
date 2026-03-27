@@ -1,0 +1,37 @@
+<div class="container mt-5">
+  <h2 class="fw-bold mb-4 text-dark">Order History</h2>
+
+  <div *ngIf="orders().length === 0" class="alert alert-info border-0 shadow-sm rounded-4 py-4">
+    You haven't placed any orders yet. <a routerLink="/" class="alert-link">Start shopping now!</a>
+  </div>
+
+  <div class="row" *ngIf="orders().length > 0">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <table class="table table-hover mb-0 align-middle">
+          <thead class="bg-light text-secondary">
+            <tr>
+              <th class="p-3">Order ID</th>
+              <th class="p-3">Date</th>
+              <th class="p-3">Total Amount</th>
+              <th class="p-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of orders()">
+              <td class="p-3 text-muted fw-medium">#{{ order._id.substring(0, 10).toUpperCase() }}</td>
+              <td class="p-3">{{ order.createdAt | date:'dd/MM/yyyy' }}</td>
+              <td class="p-3 fw-bold text-primary">{{ order.totalPrice | number }} EGP</td>
+              <td class="p-3">
+                <span class="badge px-3 py-2 rounded-pill shadow-sm"
+                      [ngClass]="order.isPaid ? 'bg-success' : 'bg-warning text-dark'">
+                  {{ order.isPaid ? 'Paid' : 'Pending Payment' }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

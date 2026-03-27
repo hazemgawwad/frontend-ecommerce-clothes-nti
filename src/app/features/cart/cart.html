@@ -1,0 +1,51 @@
+<div class="container mt-5" style="min-height: 70vh;">
+  <h2 class="mb-4 fw-bold">Shopping Cart</h2>
+
+  <div *ngIf="cartService.cartCount() === 0" class="alert alert-info text-center py-5 shadow-sm border-0 rounded-4">
+    <h4 class="mb-3">Your cart is currently empty</h4>
+    <a routerLink="/" class="btn btn-primary px-5 py-2 fw-bold rounded-pill">Start Shopping Now</a>
+  </div>
+
+  <div *ngIf="cartService.cartCount() > 0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle shadow-sm bg-white rounded-4 overflow-hidden">
+        <thead class="table-dark">
+          <tr>
+            <th>Product</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of cartService.getCartItems()">
+            <td>
+              <img [src]="item.image?.startsWith('http') ? item.image : 'http://localhost:5000' + item.image"
+                   width="50" height="50" class="rounded shadow-sm" style="object-fit: cover;">
+            </td>
+            <td class="fw-bold text-dark">{{ item.name }}</td>
+            <td class="text-primary fw-bold">{{ item.price | number }} EGP</td>
+            <td>
+              <button class="btn btn-outline-danger btn-sm rounded-pill px-3" (click)="cartService.removeFromCart(item._id)">
+                Remove
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4 p-4 bg-light rounded-4 shadow-sm border-0">
+      <button class="btn btn-outline-danger fw-bold rounded-pill px-4" (click)="cartService.clearCart()">
+        Clear Cart
+      </button>
+      <div class="text-end">
+        <h4 class="mb-1">Total Items: <span class="text-primary">{{ cartService.cartCount() }}</span></h4>
+        <h5 class="text-muted mb-3">Total Price: <span class="text-success fw-bold">{{ cartService.getTotalPrice() | number }} EGP</span></h5>
+        <button routerLink="/checkout" class="btn btn-success btn-lg px-5 fw-bold shadow-sm rounded-pill">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

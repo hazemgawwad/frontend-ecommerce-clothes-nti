@@ -1,0 +1,1 @@
+// Tailwind CSS has been removed from this project. This config file is now obsolete and can be deleted.

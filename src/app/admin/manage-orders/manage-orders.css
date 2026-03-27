@@ -1,0 +1,52 @@
+.orders-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+.order-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* تحسين شكل الـ Badges */
+.status-badges .badge {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.bg-success-subtle { background-color: #e8f5e9; color: #2e7d32; }
+.bg-warning-subtle { background-color: #fff8e1; color: #f57c00; }
+.bg-info-subtle { background-color: #e3f2fd; color: #1976d2; }
+
+/* شكل قائمة المنتجات */
+.product-item {
+  background: #fdfdfd;
+  margin-bottom: 5px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #f1f1f1;
+}
+
+.customer-section {
+  background: #fcfcfc;
+  padding: 15px;
+  border-radius: 15px;
+}

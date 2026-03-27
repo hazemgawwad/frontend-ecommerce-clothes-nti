@@ -1,0 +1,90 @@
+<div *ngIf="!product()" class="container mt-5 text-center">
+  <div class="spinner-border text-primary" role="status"></div>
+  <p class="mt-2 text-muted">Loading product details...</p>
+</div>
+
+<div class="container mt-5" *ngIf="product() as prod">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Home</a></li>
+      <li class="breadcrumb-item active">{{ prod.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row bg-white shadow-sm rounded-4 p-4 mt-3 border-0">
+    <div class="col-md-6 text-center">
+      <img [src]="prod.image?.startsWith('http') ? prod.image : ('http://localhost:5000' + prod.image)"
+           class="img-fluid rounded-4 shadow-sm main-img" [alt]="prod.name" style="max-height: 500px; object-fit: contain;">
+    </div>
+
+    <div class="col-md-6 mt-4 mt-md-0">
+      <h1 class="fw-bold text-dark">{{ prod.name }}</h1>
+      <p class="text-muted fs-5 lh-base">{{ prod.description }}</p>
+      <div class="my-4 text-primary fw-bold fs-3">{{ prod.price | number }} EGP</div>
+
+      <div class="mb-4" *ngIf="prod.specs && prod.specs.length > 0">
+        <h6 class="fw-bold text-secondary">Specifications:</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item bg-transparent px-0 border-0 py-1" *ngFor="let spec of prod.specs">
+            <i class="bi bi-check2-circle text-success me-2"></i> {{ spec }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary btn-lg py-3 fw-bold shadow-sm rounded-pill" (click)="addToCart()">
+          Add to Cart
+        </button>
+        <a routerLink="/" class="btn btn-outline-secondary rounded-pill">Back to Shop</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-5" *ngIf="authService.currentUser()">
+    <div class="col-12 p-4 bg-white rounded-4 shadow-sm border-0">
+      <h4 class="fw-bold mb-3">Write a Review</h4>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="small fw-bold text-muted mb-1">Your Rating</label>
+          <select class="form-select rounded-3" [ngModel]="reviewRating()" (ngModelChange)="reviewRating.set($event)">
+            <option [value]="5">5 - Excellent</option>
+            <option [value]="4">4 - Very Good</option>
+            <option [value]="3">3 - Good</option>
+            <option [value]="2">2 - Fair</option>
+            <option [value]="1">1 - Poor</option>
+          </select>
+        </div>
+        <div class="col-md-9">
+          <label class="small fw-bold text-muted mb-1">Your Feedback</label>
+          <textarea class="form-control rounded-3" rows="2" [ngModel]="reviewComment()"
+                    (ngModelChange)="reviewComment.set($event)" placeholder="Share your experience..."></textarea>
+        </div>
+        <div class="col-12 text-end">
+          <button class="btn btn-dark px-5 rounded-pill" [disabled]="!reviewComment()" (click)="submitReview()">Post Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 p-4 bg-light rounded-4 shadow-sm border-0">
+    <h3 class="fw-bold mb-4">Customer Reviews</h3>
+    <div *ngIf="reviews().length === 0" class="text-muted p-3">No reviews found yet. Be the first to review!</div>
+
+    <div class="row g-3">
+      <div class="col-12" *ngFor="let review of reviews()">
+        <div class="card border-0 shadow-sm mb-2 rounded-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6 class="fw-bold mb-1">{{ review.name }} <small class="text-muted fw-normal">({{ review.role }})</small></h6>
+              <div class="text-warning">
+                <i class="bi bi-star-fill small me-1" *ngFor="let s of getStars(review.rating)"></i>
+                <span class="text-dark small ms-1">({{ review.rating }}/5)</span>
+              </div>
+            </div>
+            <p class="mb-0 text-secondary">{{ review.comment }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

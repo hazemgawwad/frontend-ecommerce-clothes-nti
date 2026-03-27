@@ -1,0 +1,100 @@
+.manage-products-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.add-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: right;
+  color: #888;
+  padding: 15px;
+  border-bottom: 2px solid #f4f7f6;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #f4f7f6;
+}
+
+.prod-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px; /* لمسة الـ Polaroid */
+  object-fit: cover;
+  margin-left: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  background: #e7f1ff;
+  color: #007bff;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.edit-btn { color: #007bff; background: none; border: none; cursor: pointer; margin-left: 10px; }
+.delete-btn { color: #dc3545; background: none; border: none; cursor: pointer; }
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); /* تعتيم الخلفية */
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px); /* لمسة بلور سينمائية */
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 450px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; color: #555; font-size: 0.9rem; }
+.form-group input, .form-group select {
+  width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+}
+
+.form-row { display: flex; gap: 10px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+.save-btn { background: #007bff; color: white; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer; }
+.cancel-btn { background: #f4f7f6; color: #555; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer; }
+.save-btn:disabled { background: #ccc; cursor: not-allowed; }

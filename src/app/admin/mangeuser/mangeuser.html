@@ -1,0 +1,51 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">User Management</h2>
+    <span class="badge bg-dark">{{ users().length }} Total Users</span>
+  </div>
+
+  <div *ngIf="loading()" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded-4 bg-white p-3" *ngIf="!loading()">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Email Address</th>
+          <th>Phone Number</th>
+          <th>Role / Permissions</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users()">
+          <td class="fw-bold">{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone || '---' }}</td>
+          <td>
+            <span class="badge rounded-pill px-3" [ngClass]="user.isAdmin ? 'bg-danger' : 'bg-primary'">
+              {{ user.isAdmin ? 'Administrator' : 'Customer' }}
+            </span>
+          </td>
+          <td class="text-center">
+            <div class="btn-group gap-2">
+              <button class="btn btn-sm btn-outline-warning rounded-pill px-3"
+                      (click)="toggleAdmin(user)"
+                      [title]="user.isAdmin ? 'Remove Admin Rights' : 'Grant Admin Rights'">
+                {{ user.isAdmin ? 'Revoke' : 'Promote' }}
+              </button>
+
+              <button class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                      (click)="deleteUser(user._id)"
+                      *ngIf="!user.isAdmin">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

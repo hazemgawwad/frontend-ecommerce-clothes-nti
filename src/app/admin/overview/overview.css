@@ -1,0 +1,139 @@
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* ألوان الأيقونات */
+.sales-icon { background: #e7f5ff; color: #007bff; }
+.orders-icon { background: #fff4e6; color: #fd7e14; }
+.products-icon { background: #ebfbee; color: #40c057; }
+.users-icon { background: #f3f0ff; color: #7950f2; }
+
+.info .label {
+  display: block;
+  font-size: 0.85rem;
+  color: #868e96;
+  margin-bottom: 4px;
+}
+
+.info .value {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212529;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* ألوان الأيقونات */
+.sales-icon { background: #e7f5ff; color: #007bff; }
+.orders-icon { background: #fff4e6; color: #fd7e14; }
+.products-icon { background: #ebfbee; color: #40c057; }
+.users-icon { background: #f3f0ff; color: #7950f2; }
+
+.info .label {
+  display: block;
+  font-size: 0.85rem;
+  color: #868e96;
+  margin-bottom: 4px;
+}
+
+.info .value {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212529;
+}
+.top-products-card {
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+
+.product-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #007bff;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.table thead th {
+  border: none;
+  color: #888;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.table tbody tr {
+  transition: background 0.2s;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.progress {
+  border-radius: 10px;
+  background-color: #e9ecef;
+}

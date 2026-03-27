@@ -1,0 +1,2 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+/* Only Bootstrap and custom CSS are used for all styling. Tailwind CSS has been removed. Add any minimal global resets if needed. */

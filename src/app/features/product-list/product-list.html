@@ -1,0 +1,60 @@
+<div class="main-container">
+  <div class="flex flex-col md:flex-row md:items-center gap-4 mb-8 bg-white shadow rounded-lg p-6">
+    <div class="flex-1">
+      <label class="block text-sm font-semibold text-gray-700 mb-1">Search</label>
+      <input type="text" class="form-control rounded-full border-gray-300 shadow-none focus:ring-2 focus:ring-indigo-400" placeholder="Search for clothing..." [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)">
+    </div>
+    <div class="flex-1">
+      <label class="block text-sm font-semibold text-gray-700 mb-1">Category</label>
+      <select class="form-select rounded-full border-gray-300 shadow-none" [ngModel]="selectedCategory()" (ngModelChange)="onCategoryChange($event)">
+        <option value="all">All Categories</option>
+        <option *ngFor="let cat of mainCategories()" [value]="cat._id">{{ cat.name }}</option>
+      </select>
+    </div>
+    <div class="flex-1" *ngIf="availableSubCategories().length > 0">
+      <label class="block text-sm font-semibold text-gray-700 mb-1">Sub-category</label>
+      <select class="form-select rounded-full border-indigo-400 shadow-none" [ngModel]="selectedSubCategory()" (ngModelChange)="selectedSubCategory.set($event)">
+        <option value="all">All Sub-categories</option>
+        <option *ngFor="let sub of availableSubCategories()" [value]="sub._id">{{ sub.name }}</option>
+      </select>
+    </div>
+    <div class="flex-1">
+      <label class="block text-sm font-semibold text-gray-700 mb-1">Sort By</label>
+      <select class="form-select rounded-full border-gray-300 shadow-none" [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)">
+        <option value="default">Newest First</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+  <div class="product-grid">
+    <div *ngFor="let p of allProducts()" class="fashion-card">
+      <div [routerLink]="['/product', p._id]" class="cursor-pointer flex flex-col items-center group">
+        <img [src]="p.image?.startsWith('http') ? p.image : 'http://localhost:5000' + p.image" class="w-full h-56 object-contain mb-4 rounded-lg group-hover:scale-105 transition-transform" alt="{{ p.name }}">
+        <h3 class="font-bold text-lg text-gray-900 truncate w-full text-center">{{ p.name }}</h3>
+        <span class="badge bg-gray-100 text-gray-600 border mt-2">{{ p.category?.name || 'Uncategorized' }}</span>
+        <div class="text-pink-600 font-bold text-xl mt-2">${{ p.price | number }}</div>
+        <button class="btn btn-primary w-full mt-4 rounded-full py-2 font-bold shadow" (click)="addToCart(p)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="col-span-full text-center py-10" *ngIf="allProducts().length === 0">
+      <h3 class="text-gray-400 text-2xl font-semibold">No products found.</h3>
+      <p class="text-gray-500">Try changing your filters or search terms.</p>
+    </div>
+  </div>
+  <div class="flex justify-center mt-8 mb-8" *ngIf="totalPages() > 1">
+    <nav>
+      <ul class="pagination border-0 shadow-sm">
+        <li class="page-item" [class.disabled]="currentPage() === 1">
+          <button class="page-link border-0 text-gray-700 px-3" (click)="goToPage(currentPage() - 1)">Previous</button>
+        </li>
+        <li class="page-item" *ngFor="let page of [].constructor(totalPages()); let i = index" [class.active]="currentPage() === i + 1">
+          <button class="page-link border-0 px-3" (click)="goToPage(i + 1)">{{ i + 1 }}</button>
+        </li>
+        <li class="page-item" [class.disabled]="currentPage() === totalPages()">
+          <button class="page-link border-0 text-gray-700 px-3" (click)="goToPage(currentPage() + 1)">Next</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

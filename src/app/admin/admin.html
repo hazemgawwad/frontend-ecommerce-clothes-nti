@@ -1,0 +1,84 @@
+<div class="container-fluid">
+  <div class="row">
+
+    <nav class="col-md-3 col-lg-2 d-md-block bg-dark sidebar min-vh-100 shadow">
+      <div class="position-sticky pt-3">
+
+        <div class="brand text-center mb-4">
+          <h4 class="text-info fw-bold">E-Com Admin</h4>
+        </div>
+
+        <ul class="nav flex-column gap-2 px-2">
+
+          <li class="nav-item">
+            <a
+              class="nav-link text-white d-flex align-items-center gap-2 p-3 rounded-3 w-100 border-0 bg-transparent"
+              routerLink="/admin/overview"
+              routerLinkActive="bg-primary active shadow-sm"
+              [routerLinkActiveOptions]="{ exact: true }"
+              style="cursor: pointer; text-decoration: none;">
+              <span style="pointer-events: none;">Overview</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link text-white d-flex align-items-center gap-2 p-3 rounded-3 w-100 border-0 bg-transparent"
+              routerLink="/admin/products"
+              routerLinkActive="bg-primary active shadow-sm"
+              style="cursor: pointer; text-decoration: none;">
+              <span style="pointer-events: none;">Products</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link text-white d-flex align-items-center gap-2 p-3 rounded-3 w-100 border-0 bg-transparent"
+              routerLink="/admin/categories"
+              routerLinkActive="bg-primary active shadow-sm"
+              style="cursor: pointer; text-decoration: none;">
+              <span style="pointer-events: none;">Categories</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link text-white d-flex align-items-center gap-2 p-3 rounded-3 w-100 border-0 bg-transparent"
+              routerLink="/admin/orders"
+              routerLinkActive="bg-primary active shadow-sm"
+              style="cursor: pointer; text-decoration: none;">
+              <span style="pointer-events: none;">Orders</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link text-white d-flex align-items-center gap-2 p-3 rounded-3 w-100 border-0 bg-transparent"
+              routerLink="/admin/users"
+              routerLinkActive="bg-primary active shadow-sm"
+              style="cursor: pointer; text-decoration: none;">
+              <span style="pointer-events: none;">Users</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <hr class="mx-3 text-secondary">
+
+        <div class="px-3">
+          <button type="button" class="btn btn-outline-danger w-100 mt-4 py-2 rounded-pill shadow-sm" (click)="onLogout()">
+            Sign Out
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 bg-light">
+      <div class="view-container py-3">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+
+  </div>
+</div>
